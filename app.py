@@ -5,9 +5,30 @@ from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
-# Load the trained recommendation model
-movies = pickle.load(open('movie_list.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
+from huggingface_hub import hf_hub_download
+
+# Hugging Face repository
+HF_REPO_ID = "luvgarg/cinematch-models"
+
+# Download model files
+movies_path = hf_hub_download(
+    repo_id=HF_REPO_ID,
+    filename="movie_list.pkl"
+)
+
+similarity_path = hf_hub_download(
+    repo_id=HF_REPO_ID,
+    filename="similarity.pkl"
+)
+
+# Load model files
+with open(movies_path, "rb") as f:
+    movies = pickle.load(f)
+
+with open(similarity_path, "rb") as f:
+    similarity = pickle.load(f)
+
 
 
 # Movie recommendation function
