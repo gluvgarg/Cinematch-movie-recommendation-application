@@ -1,0 +1,18 @@
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+*.pyc
+
+# Large model files (hosted on Hugging Face)
+movie_list.pkl
+similarity.pkl
+
+# Original training datasets
+tmdb_5000_movies.csv
+tmdb_5000_credits.csv
+
+# Jupyter notebook (kept locally)
+*.ipynb

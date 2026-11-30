@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMatch | Movie Recommendations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CINE<span>MATCH</span></div>
+        <div class="nav-tag">AI MOVIE DISCOVERY</div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">YOUR PERSONAL MOVIE DISCOVERY ENGINE</p>
+
+            <h1>Find your next<br>
+                <span>favorite movie.</span>
+            </h1>
+
+            <p class="hero-description">
+                Tell us what you love. Our recommendation engine
+                will find five movies you might enjoy.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="movieInput"
+                    list="movieSuggestions"
+                    placeholder="Search for a movie..."
+                    autocomplete="off"
+                >
+
+                <datalist id="movieSuggestions"></datalist>
+
+                <button id="recommendBtn">
+                    Discover
+                    <span>→</span>
+                </button>
+            </div>
+
+            <p id="status" class="status">
+                Explore thousands of movies
+            </p>
+        </section>
+
+
+        <section class="results-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CURATED FOR YOU</p>
+                    <h2 id="resultTitle">Recommended Movies</h2>
+                </div>
+
+                <span class="result-count" id="resultCount">
+                    05 PICKS
+                </span>
+            </div>
+
+            <div id="recommendationContainer"
+                 class="movie-grid">
+
+                <div class="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <h3>Your next favourite is waiting.</h3>
+                    <p>
+                        Search for a movie above to discover
+                        similar titles.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <div class="logo">CINE<span>MATCH</span></div>
+        <p>Powered by Machine Learning & Cosine Similarity</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
